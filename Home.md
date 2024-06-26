@@ -1,1 +1,22 @@
 Welcome to the BlimpCore wiki!
+
+## Summary
+- CoreBlimp is code that we upload to hardware for the Catching Blimps for the most recent iteration.
+- Also includes a test bench setup
+- This is post getting rid of teensy
+  
+
+## Description
+- We've moved away from using teensy, and now only use the orangePi. To use the hardware on the OrangePi, such as pwm, i2c, we use the WiringPi library.
+- Things to note, we need to grant permissions for non sudo users to access certain busses including the /dev/i2c-3 and /dev/mem. To access /dev/i2c-3 as non super user, follow instructions here: https://lexruee.ch/setting-i2c-permissions-for-non-root-users.html
+- As of 06/26, there's no way to access /dev/mem without being super user, so to run the ros package, ensure you run sudo su before sourcing, building, and running.
+##Running Catching Blimp Code
+- ssh opi@opi# into two terminal windows
+- In both windows: sudo su  
+- In both windows: cd into ros_ws directory
+- In both windows: source /opt/ros/humble/setup.sh
+- In one window: colcon build --packages-select ros2_blimp
+- In the other window: source install/setup.sh
+- In the other window: ros2 run ros2_blimp blimp_auto
+- Follow the instructions on Basestation to connect controller
+
